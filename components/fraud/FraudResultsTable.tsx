@@ -32,9 +32,9 @@ interface Props {
 }
 
 const BADGE_COLORS: Record<string, string> = {
-  FREQUENCY: 'bg-red-100 text-red-700 border-red-200',
-  DAILY_LIMIT: 'bg-orange-100 text-orange-700 border-orange-200',
-  LOCATION_VELOCITY: 'bg-purple-100 text-purple-700 border-purple-200',
+  FREQUENCY: 'bg-red-900 text-red-200 border-red-700',
+  DAILY_LIMIT: 'bg-orange-900 text-orange-200 border-orange-700',
+  LOCATION_VELOCITY: 'bg-purple-900 text-purple-200 border-purple-700',
 };
 
 const BADGE_LABELS: Record<string, string> = {
@@ -55,33 +55,33 @@ export function FraudResultsTable({ items, page, totalPages, total, onPage, load
   return (
     <div className={`space-y-4 ${loading ? 'opacity-60 pointer-events-none' : ''}`}>
       <p className="text-sm text-gray-500">{total.toLocaleString()} flagged transaction{total !== 1 ? 's' : ''}</p>
-      <div className="rounded-lg border overflow-hidden bg-white">
+      <div className="rounded-lg border border-gray-700 overflow-hidden bg-black">
         <Table>
           <TableHeader>
-            <TableRow>
-              <TableHead>Fraud Type</TableHead>
-              <TableHead>Transaction ID</TableHead>
-              <TableHead>User ID</TableHead>
-              <TableHead>Amount</TableHead>
-              <TableHead>Timestamp</TableHead>
-              <TableHead>Merchant</TableHead>
-              <TableHead>Location</TableHead>
+            <TableRow className="border-gray-700 hover:bg-gray-900">
+              <TableHead className="text-gray-300">Fraud Type</TableHead>
+              <TableHead className="text-gray-300">Transaction ID</TableHead>
+              <TableHead className="text-gray-300">User ID</TableHead>
+              <TableHead className="text-gray-300">Amount</TableHead>
+              <TableHead className="text-gray-300">Timestamp</TableHead>
+              <TableHead className="text-gray-300">Merchant</TableHead>
+              <TableHead className="text-gray-300">Location</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {items.map((tx) => (
-              <TableRow key={`${tx.id}`}>
+              <TableRow key={`${tx.id}`} className="border-gray-800 hover:bg-gray-900">
                 <TableCell>
                   <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${BADGE_COLORS[tx.fraudType] ?? ''}`}>
                     {BADGE_LABELS[tx.fraudType] ?? tx.fraudType}
                   </span>
                 </TableCell>
-                <TableCell className="font-mono text-xs">{tx.transactionId}</TableCell>
-                <TableCell className="font-mono text-xs">{tx.userId}</TableCell>
-                <TableCell className="font-mono text-xs">${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}</TableCell>
-                <TableCell className="text-xs">{new Date(tx.timestamp).toLocaleString()}</TableCell>
-                <TableCell className="text-xs">{tx.merchant ?? '—'}</TableCell>
-                <TableCell className="text-xs">{tx.location ?? '—'}</TableCell>
+                <TableCell className="font-mono text-xs text-gray-100">{tx.transactionId}</TableCell>
+                <TableCell className="font-mono text-xs text-gray-100">{tx.userId}</TableCell>
+                <TableCell className="font-mono text-xs text-gray-100">${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}</TableCell>
+                <TableCell className="text-xs text-gray-300">{new Date(tx.timestamp).toLocaleString()}</TableCell>
+                <TableCell className="text-xs text-gray-300">{tx.merchant ?? '—'}</TableCell>
+                <TableCell className="text-xs text-gray-300">{tx.location ?? '—'}</TableCell>
               </TableRow>
             ))}
           </TableBody>
